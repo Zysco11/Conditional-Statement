@@ -1,0 +1,62 @@
+using System;
+
+namespace CircleCalculator
+{
+    class Program
+    {
+        static void Main(string[] args)
+        {
+            while (true)
+            {
+                Console.WriteLine("\n--- Circle Calculator ---");
+                Console.WriteLine("[A] Compute Area");
+                Console.WriteLine("[P] Compute Perimeter");
+                Console.WriteLine("[X] Exit");
+                
+                Console.Write("Select an option (A, P, X): ");
+                string choice = Console.ReadLine()?.Trim().ToUpper();
+                
+                if (choice == "X")
+                {
+                    Console.WriteLine("Goodbye!");
+                    break;
+                }
+                else if (choice == "A" || choice == "P")
+                {
+                    Console.Write("Enter the radius of the circle: ");
+                    string radiusInput = Console.ReadLine();
+                    
+                    // Validate that the input is a valid number
+                    if (double.TryParse(radiusInput, out double radius))
+                    {
+                        if (radius < 0)
+                        {
+                            Console.WriteLine("Error: Radius cannot be negative. Try again.");
+                            continue;
+                        }
+                        
+                        // Compute and display based on the user's choice
+                        if (choice == "A")
+                        {
+                            double area = Math.PI * Math.Pow(radius, 2);
+                            Console.WriteLine($"Result: The area of the circle is {area:F2}");
+                        }
+                        else if (choice == "P")
+                        {
+                            double perimeter = 2 * Math.PI * radius;
+                            Console.WriteLine($"Result: The perimeter of the circle is {perimeter:F2}");
+                        }
+                    }
+                    else
+                    {
+                        Console.WriteLine("Invalid input.");
+                    }
+                }
+                else
+                {
+                    Console.WriteLine("Invalid choice. Please enter 'A', 'P', or 'X'.");
+                }
+            }
+        }
+    }
+}
